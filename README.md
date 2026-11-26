@@ -64,9 +64,9 @@ This is my own implementation of a fully local, air-gapped AI platform for enter
 
 The repository does not currently include screenshots of the working application interface. Add real project screenshots in this section when available:
 
-- **Main interface:** _Placeholder — add a screenshot of the running application._
-- **Document workflow:** _Placeholder — add a screenshot of document upload and results._
-- **Multimodal workflow:** _Placeholder — add a screenshot of image or drawing analysis._
+- **Main interface:** <img width="1600" height="754" alt="WhatsApp Image 2026-11-26 at 5 50 09 PM" src="https://github.com/user-attachments/assets/27cc5485-36a6-4515-a4e8-bbdcbc331f13" />
+
+- **Document workflow:** <img width="1600" height="761" alt="WhatsApp Image 2026-11-26 at 5 55 29 PM" src="https://github.com/user-attachments/assets/347d8536-1b43-47e1-902a-217d3a0266ac" />
 
 ---
 
