@@ -6,6 +6,36 @@
 
 ---
 
+## Live Demo
+
+- **Live Application:** [https://local-multimodal-agentic-ai.netlify.app/](https://local-multimodal-agentic-ai.netlify.app/)
+- **Backend API:** [https://vajra-backend-moxl.onrender.com](https://vajra-backend-moxl.onrender.com)
+- **API Documentation (Swagger):** [https://vajra-backend-moxl.onrender.com/docs](https://vajra-backend-moxl.onrender.com/docs)
+
+## Deployment Architecture
+
+| Component | Deployment |
+|---|---|
+| Frontend | React with Vite, hosted on Netlify |
+| Backend | FastAPI, hosted on Render |
+| API Communication | REST API |
+
+```text
+User → Netlify Hosted React Frontend → Render Hosted FastAPI Backend → AI Processing Components
+```
+
+The frontend is publicly hosted on Netlify, and the backend API is hosted on Render. The backend exposes API endpoints through FastAPI; use the Swagger documentation to explore the available endpoints. The API base URL does not serve a homepage at `/`.
+
+## Deployment Notes
+
+- The frontend source currently sets its API base URL to `http://127.0.0.1:8000` in `frontend/src/api.js`. Unless the deployed frontend is built with a different API URL, browser requests from the public site will target the visitor's own computer rather than the Render backend.
+- The backend's model router defaults to Ollama at `http://localhost:11434`. No hosted inference service configuration was found, so cloud AI inference should not be assumed to work.
+- OCR requires a Tesseract installation and executable path; this is not supplied by the frontend deployment.
+- ChromaDB uses a local `PersistentClient` store. No Render persistent-disk configuration was found, so document-index persistence across restarts or redeployments is not established.
+- The public cloud deployment is not air-gapped. Avoid uploading confidential data unless the hosting and data-retention configuration has been reviewed.
+
+---
+
 ## Project Overview
 
 This is my own implementation of a fully local, air-gapped AI platform for enterprise knowledge automation. It supports confidential document work (inspection reports, engineering drawings, internal code, SOPs) using open-weight models running entirely on your own hardware.
@@ -58,7 +88,7 @@ The repository does not currently include screenshots of the working application
 |---|---|
 | Inference Runtime | Ollama |
 | Backend API | FastAPI + uvicorn |
-| Frontend | Streamlit |
+| Frontend | React + Vite |
 | PDF Parsing | PyMuPDF (fitz) |
 | OCR | pytesseract + Tesseract |
 | Vision | moondream via Ollama |
@@ -157,12 +187,14 @@ python -m backend.main
 API will be available at: `http://localhost:8000`
 Interactive API docs at: `http://localhost:8000/docs`
 
-### Start the Frontend (Streamlit UI)
-In a separate terminal (with the venv activated):
+### Start the Frontend (React + Vite)
+In a separate terminal:
 ```powershell
-streamlit run frontend/app.py
+cd frontend
+npm install
+npm run dev
 ```
-UI will open at: `http://localhost:8501`
+UI will open at: `http://localhost:5173`
 
 ### Start the Network Monitor (Air-Gap Proof)
 In a separate terminal:
@@ -205,7 +237,7 @@ project/
 ├── vision/          # moondream vision wrapper
 ├── knowledge_base/  # ChromaDB + embeddings for RAG
 ├── document_generation/ # Word/Excel/PPT generators
-├── frontend/        # Streamlit UI
+├── frontend/        # React + Vite UI
 ├── network_monitor/ # psutil air-gap proof
 ├── tests/           # Module unit tests
 ├── data/            # Synthetic sample files for testing
