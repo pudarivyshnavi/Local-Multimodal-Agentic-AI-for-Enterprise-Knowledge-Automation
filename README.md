@@ -1,14 +1,14 @@
-# Vajra — Sovereign On-Premise Agentic AI Workbench
+# Local Multimodal Agentic AI Platform for Enterprise Knowledge Automation
 
-> **SIH 2025 | Problem Statement PS117**
+> My independently developed and implemented local multimodal agentic AI platform for enterprise knowledge automation.
 > A self-hosted, air-gapped AI workbench for industrial and confidential document work.
 > Nothing leaves the premises. Zero cloud calls. 100% local inference.
 
 ---
 
-## What is Vajra?
+## Project Overview
 
-Vajra is a fully local, air-gapped AI assistant built for industrial organizations — refineries, PSUs, defence manufacturing units, and government offices. It enables confidential document work (inspection reports, engineering drawings, internal code, SOPs) using only open-weight models running entirely on your own hardware.
+This is my own implementation of a fully local, air-gapped AI platform for enterprise knowledge automation. It supports confidential document work (inspection reports, engineering drawings, internal code, SOPs) using open-weight models running entirely on your own hardware.
 
 **Key capabilities:**
 - **Scenario A:** Upload a scanned inspection report → OCR extracts text → AI agent drafts an approval note → Download as `.docx`
@@ -19,7 +19,7 @@ Vajra is a fully local, air-gapped AI assistant built for industrial organizatio
 
 ## Hardware Requirements
 
-| Component | Minimum | Used in Vajra |
+| Component | Minimum | Used in My Setup |
 |---|---|---|
 | GPU | NVIDIA GPU 4GB VRAM | RTX 3050 4GB |
 | RAM | 12GB | 16GB |
@@ -27,6 +27,16 @@ Vajra is a fully local, air-gapped AI assistant built for industrial organizatio
 | OS | Windows 10/11 or Linux | Windows 11 |
 
 > Only **one** quantized model occupies VRAM at a time. The Model Router swaps them via Ollama on demand.
+
+---
+
+## Project Screenshots
+
+The repository does not currently include screenshots of the working application interface. Add real project screenshots in this section when available:
+
+- **Main interface:** _Placeholder — add a screenshot of the running application._
+- **Document workflow:** _Placeholder — add a screenshot of document upload and results._
+- **Multimodal workflow:** _Placeholder — add a screenshot of image or drawing analysis._
 
 ---
 
@@ -86,8 +96,8 @@ https://github.com/UB-Mannheim/tesseract/wiki
 
 ### Step 1: Clone the Repository
 ```powershell
-git clone https://github.com/<your-org>/vajra.git
-cd vajra
+git clone https://github.com/<your-username>/Local-Multimodal-Agentic-AI-for-Enterprise-Knowledge-Automation.git
+cd Local-Multimodal-Agentic-AI-for-Enterprise-Knowledge-Automation
 ```
 
 ### Step 2: Create a Virtual Environment using `uv`
@@ -101,7 +111,7 @@ This creates a `.venv/` folder in your project.
 # Windows (PowerShell)
 .\.venv\Scripts\activate
 ```
-You should see `(vajra)` or `(.venv)` appear in your terminal prompt.
+You should see `(.venv)` appear in your terminal prompt.
 
 ### Step 4: Install All Dependencies
 ```powershell
@@ -138,7 +148,7 @@ All tests should pass with `Ready` from the Ollama model.
 
 ---
 
-## Running Vajra
+## Running the Application
 
 ### Start the Backend API
 ```powershell
@@ -185,21 +195,21 @@ You do **not** need to change any Python code. Simply:
 ## Project Structure
 
 ```
-vajra/
-├── backend/         # FastAPI API + Task Router + Schemas (Owner: M1)
-├── models/          # router_config.yaml — model registry (Owner: M1)
-├── agents/          # Agent Orchestrator state machine (Owner: M4)
-├── tools/           # File, Calculator, Sandbox tools (Owner: M4)
-├── preprocessing/   # PDF parsing via PyMuPDF (Owner: M2)
-├── ocr/             # Tesseract OCR engine (Owner: M2)
-├── vision/          # moondream vision wrapper (Owner: M3)
-├── knowledge_base/  # ChromaDB + embeddings for RAG (Owner: M5)
-├── document_generation/ # Word/Excel/PPT generators (Owner: M6)
-├── frontend/        # Streamlit UI (Owner: M6)
-├── network_monitor/ # psutil air-gap proof (Owner: M1)
-├── tests/           # Module unit tests (All members)
+project/
+├── backend/         # FastAPI API + Task Router + Schemas
+├── models/          # router_config.yaml — model registry
+├── agents/          # Agent Orchestrator state machine
+├── tools/           # File, Calculator, Sandbox tools
+├── preprocessing/   # PDF parsing via PyMuPDF
+├── ocr/             # Tesseract OCR engine
+├── vision/          # moondream vision wrapper
+├── knowledge_base/  # ChromaDB + embeddings for RAG
+├── document_generation/ # Word/Excel/PPT generators
+├── frontend/        # Streamlit UI
+├── network_monitor/ # psutil air-gap proof
+├── tests/           # Module unit tests
 ├── data/            # Synthetic sample files for testing
-├── docs/            # Architecture diagrams, problem statement
+├── docs/            # Architecture diagrams
 └── requirements.txt # All Python dependencies
 ```
 
@@ -228,15 +238,3 @@ To prove no data leaves the premises during a demo:
 | `TesseractNotFoundError` | Set the correct path in `.env`: `TESSERACT_CMD=C:\...\tesseract.exe` |
 | Model responds slowly | Normal for 3B models on CPU fallback. Ensure Ollama is using GPU (check `ollama ps`) |
 
----
-
-## Team
-
-| Member | Role |
-|---|---|
-| M1 | Backend, Router, Agent Orchestrator, Network Monitor |
-| M2 | Preprocessing & OCR |
-| M3 | Vision & Multimodal |
-| M4 | Agent Loop + Tools |
-| M5 | Knowledge Base / RAG |
-| M6 | Document Generation & Streamlit UI |
